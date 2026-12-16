@@ -1,0 +1,8 @@
+services:
+  cache:
+    image: redis:7-alpine
+  router:
+    build: .
+    ports: ['127.0.0.1:8770:8769']
+    environment:
+      REDIS_URL: redis://cache:6379/0
